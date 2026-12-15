@@ -6,8 +6,9 @@
   const circles = [...document.querySelectorAll('.circle')];
   const tidyBtn = document.querySelector('.tidy');
   const DRAG_START = 6;        // px of movement before a press counts as a drag
-  const MIN_SPEED = 220;       // px/s, so circles never quite come to rest
-  const MAX_THROW = 1800;      // px/s, cap on throw speed
+  const MIN_SPEED = 90;        // px/s, so circles never quite come to rest
+  const CRUISE = 220;          // px/s, faster circles ease back down to this
+  const MAX_THROW = 1000;      // px/s, cap on throw speed
 
   let bodies = [];             // { el, x, y, vx, vy, r }  (x, y = top-left, px)
   let loose = false;
@@ -24,7 +25,7 @@
     bodies = circles.map(el => {
       const r = el.getBoundingClientRect();
       const angle = rand(0, Math.PI * 2);
-      const speed = rand(380, 720);
+      const speed = rand(150, 280);
       return { el, x: r.left, y: r.top, r: r.width / 2, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed };
     });
     for (const b of bodies) {
@@ -85,6 +86,10 @@
       if (s < MIN_SPEED && !(drag && drag.body === b)) {
         if (s === 0) { const a = rand(0, Math.PI * 2); b.vx = Math.cos(a); b.vy = Math.sin(a); }
         const k = MIN_SPEED / Math.max(s, 1);
+        b.vx *= k; b.vy *= k;
+      } else if (s > CRUISE) {
+        // gentle drag on fast circles so throws settle back to a calm drift
+        const k = Math.max(1 - 1.2 * dt, CRUISE / s);
         b.vx *= k; b.vy *= k;
       }
       place(b);
