@@ -2,12 +2,13 @@
   --cream: #faf1e6;
   --ink: #1a1a1a;
   --placeholder: #dcd5ca;
-  --about: #1fa05a;
-  --sailing: #0928a4;
-  --art: #ff513d;
-  --projects: #fff197;
+  /* sailing blue + its split complement on the color wheel */
+  --about: #f2b33d;     /* marigold (yellow-orange) */
+  --sailing: #0928a4;   /* blue, for water */
+  --art: #d2452f;       /* vermilion (red-orange) */
+  --projects: #e8742a;  /* orange, the true complement */
   --gap: min(72px, 6vw, 7vh);
-  --d: min(228px, 26vw, calc((100vh - 4 * var(--gap)) / 3));
+  --d: min(228px, 26vw, calc((100vh - 4 * var(--gap) - 64px) / 3));
 }
 
 * { box-sizing: border-box; }
@@ -21,6 +22,32 @@ html, body {
   font-weight: 500;
 }
 
+/* ---------- top-right section links ---------- */
+
+.topnav {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  z-index: 4;
+  display: flex;
+  gap: 24px;
+}
+
+.topnav a {
+  color: #8c8478;
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.topnav a:hover,
+.topnav a[aria-current="page"] { color: #4a453e; }
+.topnav a:focus-visible { outline: 2px solid #8c8478; outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .topnav { top: 16px; right: 20px; gap: 16px; }
+  .topnav a { font-size: 14px; }
+}
+
 /* ---------- home grid ---------- */
 
 .home {
@@ -29,6 +56,7 @@ html, body {
   display: grid;
   place-items: center;
   padding: var(--gap);
+  padding-top: max(var(--gap), 64px);
   overflow: hidden;
 }
 
@@ -71,7 +99,8 @@ a.circle:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .about    { background-color: var(--about); }
 .sailing  { background-color: var(--sailing); }
 .art      { background-color: var(--art); }
-.projects { background-color: var(--projects); color: var(--ink) !important; }
+.projects { background-color: var(--projects); }
+a.circle.about, a.circle.projects { color: var(--ink); }
 
 /* photo circles: not links, but you can grab them */
 .photo {
@@ -150,5 +179,5 @@ a.circle:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 }
 
 @media (max-width: 600px) {
-  .page { padding: 32px 24px; }
+  .page { padding: 72px 24px 32px; }
 }
